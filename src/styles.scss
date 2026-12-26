@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Tokens, fontes, ícones, base, layout e componentes vêm de @vinicgobbi/ui.
+ *
+ * @import (e não @use): com a extensão .css, o Sass mantém o @import como CSS puro e quem o
+ * resolve é o bundler, a partir do pacote. Com @use, os @import internos da biblioteca
+ * deixariam de resolver.
+ */
+@import '@vinicgobbi/ui/styles/index.css';
