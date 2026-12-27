@@ -1,0 +1,4 @@
+# O vhost do servidor envia endereços desconhecidos para a página inicial, com status 200.
+# Aqui eles recebem a página de erro, com status 404.
+RewriteEngine Off
+ErrorDocument 404 /404/index.html

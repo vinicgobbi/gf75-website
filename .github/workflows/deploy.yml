@@ -100,7 +100,7 @@ jobs:
         working-directory: dist/gf75-website/browser
         run: |
           set -euo pipefail
-          for file in index.html pt-br/index.html 404/index.html version.json; do
+          for file in .htaccess index.html pt-br/index.html 404/index.html version.json; do
             test -s "$file" || { echo "::error::Falta $file no build"; exit 1; }
           done
           tar -czf "$RUNNER_TEMP/release.tar.gz" .

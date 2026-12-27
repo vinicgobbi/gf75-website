@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const DELAYS = [1_000, 3_000, 9_000];
+// Cerca de um minuto no total: as falhas do GitHub costumam durar mais que alguns segundos.
+const DELAYS = [1_000, 3_000, 9_000, 20_000, 30_000];
 
 /**
  * Baixa um arquivo. Tenta de novo nas falhas passageiras: rede, limite de acessos (429) e erros
