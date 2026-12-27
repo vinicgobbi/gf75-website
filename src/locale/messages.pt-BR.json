@@ -111,6 +111,13 @@
     "faq.help": " Outro problema? {$START_LINK}Abra uma issue{$CLOSE_LINK} com a versão do app, a distribuição e a mensagem mostrada. ",
     "command.copy": "Copiar",
     "command.copied": "Copiado",
-    "command.failed": "Não foi possível copiar. Selecione o texto e copie."
+    "command.failed": "Não foi possível copiar. Selecione o texto e copie.",
+    "nav.changelog": "Novidades",
+    "footer.changelog": "Novidades",
+    "changelog.pageTitle": "Novidades do GF75",
+    "changelog.title": "Novidades do GF75",
+    "changelog.subtitle": " Os destaques de cada versão. A lista completa de mudanças está no GitHub. ",
+    "changelog.latest": "Mais recente",
+    "changelog.release": "Versão {$INTERPOLATION} no GitHub"
   }
 }
