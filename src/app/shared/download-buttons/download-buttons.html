@@ -1,0 +1,33 @@
+<div class="downloads">
+  @if (flathubUrl(); as url) {
+    <a class="btn btn-primary download" [href]="url">
+      <i class="bi bi-box-seam" aria-hidden="true"></i>
+      <span class="download__text">
+        <span i18n="@@download.flathub">Get it on Flathub</span>
+      </span>
+    </a>
+  }
+  <a class="btn btn-primary download" [href]="release.packages.deb.url">
+    <i class="bi bi-download" aria-hidden="true"></i>
+    <span class="download__text">
+      <span i18n="@@download.deb">Download .deb</span>
+      <span class="download__detail"
+        >Ubuntu, Debian ·
+        {{ release.packages.deb.size / bytesPerMegabyte | number: '1.1-1' }} MB</span
+      >
+    </span>
+  </a>
+  <a class="btn btn-primary download" [href]="release.packages.rpm.url">
+    <i class="bi bi-download" aria-hidden="true"></i>
+    <span class="download__text">
+      <span i18n="@@download.rpm">Download .rpm</span>
+      <span class="download__detail"
+        >Fedora · {{ release.packages.rpm.size / bytesPerMegabyte | number: '1.1-1' }} MB</span
+      >
+    </span>
+  </a>
+</div>
+<p class="requirements" i18n="@@download.requirements">
+  Version {{ release.version }}, for x86_64 computers with Ubuntu 24.04, Debian 13 or newer, or
+  Fedora 44 and 45
+</p>

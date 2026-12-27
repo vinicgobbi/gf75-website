@@ -54,7 +54,7 @@ Cada print precisa de um texto alternativo nos dois idiomas em [`screenshots-alt
 O inglês fica em `/` e o português em `/pt-br/`. Os textos são escritos em inglês no código, com um identificador, e traduzidos em [`src/locale/messages.pt-BR.json`](src/locale/messages.pt-BR.json):
 
 ```html
-<p i18n="@@home.tagline">Control the lighting of your Aula F75 keyboard on Linux</p>
+<h2 i18n="@@features.title">Features</h2>
 ```
 
 O build falha se faltar uma tradução. O `pnpm start` serve um idioma por vez, então o seletor de idioma só funciona no site compilado.

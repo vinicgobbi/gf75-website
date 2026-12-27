@@ -11,6 +11,7 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { argv, env } from 'node:process';
 import sharp from 'sharp';
+import { download } from './lib/download.mjs';
 import {
   REPO,
   altFor,
@@ -25,15 +26,6 @@ const ROOT = join(import.meta.dirname, '..');
 const OUTPUT = join(ROOT, 'src/generated');
 const TEMP = `${OUTPUT}.tmp`;
 const LANGUAGES = ['en', 'pt-BR'];
-
-async function download(url, headers = {}) {
-  const response = await fetch(url, {
-    headers: { 'User-Agent': 'gf75-website-build', ...headers },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) throw new Error(`${url} respondeu ${response.status}`);
-  return Buffer.from(await response.arrayBuffer());
-}
 
 /** Gera AVIF e WebP em cada largura. O hash no nome evita imagens antigas em cache. */
 async function convert(image, name) {

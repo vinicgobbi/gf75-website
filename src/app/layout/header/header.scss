@@ -88,4 +88,13 @@
   .header__inner {
     gap: 0.5rem;
   }
+
+  .header__actions {
+    gap: 0;
+  }
+
+  /* O nome do app não encolhe para caber ao lado do idioma. */
+  .brand {
+    flex-shrink: 0;
+  }
 }

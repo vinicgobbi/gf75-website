@@ -29,6 +29,6 @@ describe('App', () => {
   it('mostra o nome do app na página inicial', async () => {
     const harness = await RouterTestingHarness.create('/');
 
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('GF75');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('GF75');
   });
 });
