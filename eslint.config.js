@@ -47,6 +47,7 @@ module.exports = defineConfig([
         Buffer: 'readonly',
         console: 'readonly',
         fetch: 'readonly',
+        Response: 'readonly',
       },
     },
   },
