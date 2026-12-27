@@ -39,8 +39,7 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public",
-                "ignore": ["favicon.ico"]
+                "input": "src/generated/public"
               },
               {
                 "glob": "*",
@@ -103,7 +102,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html", "scripts/**/*.mjs"]
           }
         },
         "extract-i18n": {

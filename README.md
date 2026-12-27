@@ -29,15 +29,25 @@ pnpm install
 ```bash
 pnpm start            # http://localhost:4200, em inglês
 pnpm start:pt         # o mesmo endereço, em português
-pnpm test             # testes (Vitest)
+pnpm test             # testes do site (Vitest)
+pnpm test:scripts     # testes da busca de dados (Node.js)
 pnpm lint             # ESLint (angular-eslint)
 pnpm format           # formata com o Prettier
 pnpm format:check     # só confere a formatação
 pnpm build            # gera os dois idiomas em dist/gf75-website/browser/
+pnpm run data         # busca de novo os dados da última release do GF75
 pnpm i18n:extract     # lista os textos a traduzir em src/locale/messages.json
 ```
 
 O site é pré-renderizado: o build gera arquivos estáticos, sem servidor Node.
+
+### Dados do GF75
+
+A versão, os pacotes, os prints e as novidades vêm da última release estável do GF75, pelo [`scripts/fetch-release.mjs`](scripts/fetch-release.mjs). O metainfo, as traduções e os prints são lidos na tag dessa release. O resultado fica em `src/generated/`, fora do git.
+
+O `pnpm build` sempre busca os dados. O `pnpm start` e o `pnpm test` só buscam se eles ainda não existirem. Sem token, a API do GitHub aceita 60 pedidos por hora; para aumentar o limite, defina `GITHUB_TOKEN`.
+
+Cada print precisa de um texto alternativo nos dois idiomas em [`screenshots-alt.json`](src/app/data/screenshots-alt.json). A busca falha se faltar um pacote, um print, uma tradução ou um texto alternativo.
 
 ### Idiomas
 
