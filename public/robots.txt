@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gf75.vinicgobbi.dev.br/sitemap.xml

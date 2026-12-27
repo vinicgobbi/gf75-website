@@ -1,13 +1,15 @@
-import { Component, LOCALE_ID, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { LANGUAGE } from '../../data/language';
+import { LANGUAGE_ROOTS } from '../../data/language-roots';
+import { pageData } from '../../seo/page-metadata';
 
-/** Idiomas do site e o caminho de cada um, igual ao "subPath" do angular.json. */
 const LANGUAGES = [
-  { code: 'en', label: 'English', root: '/' },
-  { code: 'pt-BR', label: 'Português', root: '/pt-br/' },
-];
+  { code: 'en', label: 'English' },
+  { code: 'pt-BR', label: 'Português' },
+] as const;
 
 /**
  * Leva à mesma página no outro idioma. Cada idioma é um build próprio, então o link é comum
@@ -29,20 +31,23 @@ const LANGUAGES = [
 })
 export class LanguageSwitcher {
   private readonly router = inject(Router);
-  private readonly current = inject(LOCALE_ID);
+  private readonly current = inject(LANGUAGE);
 
-  private readonly url = toSignal(
+  /** A página aberta, a partir da raiz do idioma. A de erro não existe no outro, e leva ao início. */
+  private readonly path = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
-      map((event) => event.urlAfterRedirects),
+      map(({ urlAfterRedirects }) =>
+        pageData(this.router.routerState.snapshot).notFound ? '' : urlAfterRedirects.slice(1),
+      ),
     ),
-    { initialValue: this.router.url },
+    { initialValue: '' },
   );
 
   protected readonly others = computed(() =>
     LANGUAGES.filter(({ code }) => code !== this.current).map((language) => ({
       ...language,
-      href: language.root + this.url().replace(/^\//, ''),
+      href: LANGUAGE_ROOTS[language.code] + this.path(),
     })),
   );
 }

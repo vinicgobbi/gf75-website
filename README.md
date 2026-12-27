@@ -59,6 +59,23 @@ O inglês fica em `/` e o português em `/pt-br/`. Os textos são escritos em in
 
 O build falha se faltar uma tradução. O `pnpm start` serve um idioma por vez, então o seletor de idioma só funciona no site compilado.
 
+### Busca e compartilhamento
+
+Cada rota informa o título e a descrição em [`app.routes.ts`](src/app/app.routes.ts); o endereço canônico, os idiomas e o Open Graph são montados a partir disso. O `sitemap.xml` é gerado no fim do `pnpm build`, com as páginas pré-renderizadas. Para trocar o domínio, altere [`site.json`](src/app/data/site.json) e [`robots.txt`](public/robots.txt).
+
+O servidor deve entregar `/404/index.html`, que está nos dois idiomas, quando o endereço não existir.
+
+#### Imagem de compartilhamento
+
+As imagens `public/share-*.png` são capturas de [`share-image.html`](scripts/share-image.html). Para refazê-las, por exemplo se o print principal mudar:
+
+```bash
+google-chrome --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 \
+  --screenshot=public/share-en.png "file://$PWD/scripts/share-image.html"
+google-chrome --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 \
+  --screenshot=public/share-pt-br.png "file://$PWD/scripts/share-image.html#pt-BR"
+```
+
 O trabalho é organizado em [issues](https://github.com/vinicgobbi/gf75-website/issues). Cada uma tem uma branch própria, integrada à `development` e depois à `main`. Os commits seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), e o `cz commit`, do [Commitizen](https://commitizen-tools.github.io/commitizen/), ajuda a escrevê-los.
 
 ## Licença
