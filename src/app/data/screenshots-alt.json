@@ -1,0 +1,22 @@
+{
+  "main.png": {
+    "en": "GF75 main window in the dark style: keyboard preview lit in cyan, lighting switch, effect list and color swatches",
+    "pt-BR": "Janela principal do GF75 no tema escuro: prévia do teclado em ciano, chave da iluminação, lista de efeitos e amostras de cor"
+  },
+  "pending.png": {
+    "en": "GF75 with pending changes: keyboard preview in pink, a dot on the Lighting tab, and the Discard and Apply buttons",
+    "pt-BR": "GF75 com ajustes pendentes: prévia do teclado em rosa, um ponto na aba Iluminação e os botões Descartar e Aplicar"
+  },
+  "reaction.png": {
+    "en": "Audio Reaction tab with the Spectrum effect: the preview goes from red on the left to blue on the right",
+    "pt-BR": "Aba Reação ao áudio com o efeito Espectro: a prévia vai do vermelho, à esquerda, ao azul, à direita"
+  },
+  "light.png": {
+    "en": "GF75 main window in the light style, with the keyboard preview lit in cyan",
+    "pt-BR": "Janela principal do GF75 no tema claro, com a prévia do teclado em ciano"
+  },
+  "preferences.png": {
+    "en": "GF75 preferences: keep running in background, start at login, check for updates and include test versions",
+    "pt-BR": "Preferências do GF75: manter em segundo plano, iniciar com a sessão, verificar atualizações e incluir versões de teste"
+  }
+}

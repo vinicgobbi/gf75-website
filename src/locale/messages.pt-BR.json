@@ -20,6 +20,7 @@
     "limitations.title": "Limitações",
     "install.title": "Instalação",
     "safety.title": "Segurança",
-    "faq.title": "Perguntas frequentes"
+    "faq.title": "Perguntas frequentes",
+    "footer.version": "Versão {$INTERPOLATION}"
   }
 }
