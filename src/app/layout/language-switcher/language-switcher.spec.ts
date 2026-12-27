@@ -13,6 +13,7 @@ async function linkAt(locale: string, url: string) {
       provideRouter([
         { path: '', component: Page },
         { path: 'changelog', component: Page },
+        { path: '**', component: Page, data: { notFound: true } },
       ]),
       { provide: LOCALE_ID, useValue: locale },
     ],
@@ -30,6 +31,7 @@ describe('LanguageSwitcher', () => {
   it.each([
     ['en', '/', '/pt-br/'],
     ['en', '/changelog', '/pt-br/changelog'],
+    ['en', '/nao-existe', '/pt-br/'],
     ['pt-BR', '/', '/'],
     ['pt-BR', '/changelog#v0.8.0', '/changelog#v0.8.0'],
   ])('em %s, na página %s, aponta para %s', async (locale, url, expected) => {

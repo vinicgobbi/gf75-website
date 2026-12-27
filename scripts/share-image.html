@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Modelo das imagens de compartilhamento (public/share-*.png). Ver "Imagem de compartilhamento"
+     no README. -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>GF75</title>
+    <link rel="stylesheet" href="../node_modules/.pnpm/node_modules/@fontsource/inter/500.css" />
+    <link rel="stylesheet" href="../node_modules/.pnpm/node_modules/@fontsource/manrope/800.css" />
+    <style>
+      body {
+        display: grid;
+        grid-template-columns: 1fr 480px;
+        gap: 56px;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 72px 64px 0 72px;
+        overflow: hidden;
+        background: radial-gradient(circle at 78% 35%, rgb(20 184 166 / 28%), transparent 60%)
+          #0b0f14;
+        color: #e2e8f0;
+      }
+      strong {
+        color: #5eead4;
+        font: 800 40px Manrope;
+      }
+      h1 {
+        margin: 16px 0 28px;
+        font: 800 60px/1.12 Manrope;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 0;
+        color: #a3b0c2;
+        font: 500 26px/1.45 Inter;
+      }
+      img {
+        width: 480px;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <strong>GF75</strong>
+      <h1></h1>
+      <p></p>
+    </div>
+    <img alt="" />
+    <script>
+      const portuguese = location.hash === '#pt-BR';
+      const [title, text, image] = portuguese
+        ? [
+            'A luz do seu Aula F75, controlada pelo Linux',
+            'App gratuito e de código aberto',
+            'principal',
+          ]
+        : ['Your Aula F75’s lighting, controlled from Linux', 'Free and open source app', 'main'];
+      document.querySelector('h1').textContent = title;
+      document.querySelector('p').textContent = text;
+      document.querySelector('img').src =
+        `https://raw.githubusercontent.com/vinicgobbi/gf75/main/data/screenshots/${image}.png`;
+    </script>
+  </body>
+</html>

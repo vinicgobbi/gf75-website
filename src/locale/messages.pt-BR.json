@@ -118,6 +118,9 @@
     "changelog.title": "Novidades do GF75",
     "changelog.subtitle": " Os destaques de cada versão. A lista completa de mudanças está no GitHub. ",
     "changelog.latest": "Mais recente",
-    "changelog.release": "Versão {$INTERPOLATION} no GitHub"
+    "changelog.release": "Versão {$INTERPOLATION} no GitHub",
+    "home.description": "App gratuito para controlar a iluminação RGB do teclado Epomaker x Aula F75 no Linux: cores, efeitos, prévia, cor do sistema e reação ao áudio.",
+    "changelog.description": "Os destaques e a data de cada versão do GF75, o app para Linux que controla a iluminação do teclado Aula F75.",
+    "share.alt": "GF75: a janela do app ao lado do texto “A luz do seu Aula F75, controlada pelo Linux”"
   }
 }

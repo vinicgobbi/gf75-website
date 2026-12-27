@@ -6,7 +6,7 @@
     "data": "node scripts/fetch-release.mjs",
     "start": "pnpm run data --if-missing && ng serve",
     "start:pt": "pnpm run data --if-missing && ng serve --configuration pt-BR",
-    "build": "pnpm run data && ng build",
+    "build": "pnpm run data && ng build && node scripts/build-sitemap.mjs",
     "i18n:extract": "ng extract-i18n",
     "watch": "ng build --watch --configuration development",
     "test": "pnpm run data --if-missing && ng test",
