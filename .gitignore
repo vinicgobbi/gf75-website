@@ -29,6 +29,9 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Textos-fonte extraídos (pnpm i18n:extract), só para consulta
+/src/locale/messages.json
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/

@@ -4,7 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:pt": "ng serve --configuration pt-BR",
     "build": "ng build",
+    "i18n:extract": "ng extract-i18n",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier --write .",
@@ -19,7 +21,9 @@
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.2",
     "@vinicgobbi/ui": "^0.6.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -29,6 +33,7 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@angular/localize": "^22.3.4",
     "@eslint/js": "^10.0.1",
     "angular-eslint": "22.8.0",
     "eslint": "^10.17.0",
