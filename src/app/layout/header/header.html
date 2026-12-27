@@ -1,0 +1,51 @@
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="./">
+      <img class="brand__mark" src="avatar.webp" alt="" width="34" height="34" />
+      <span class="brand__name">GF75</span>
+    </a>
+
+    <nav aria-label="Main" i18n-aria-label="@@nav.label">
+      <ul id="main-menu" class="menu" [class.menu--open]="menuOpen()">
+        <li>
+          <a class="menu__link" (click)="closeMenu()" href="#features" i18n="@@nav.features"
+            >Features</a
+          >
+        </li>
+        <li>
+          <a class="menu__link" (click)="closeMenu()" href="#limitations" i18n="@@nav.limitations"
+            >Limitations</a
+          >
+        </li>
+        <li>
+          <a class="menu__link" (click)="closeMenu()" href="#install" i18n="@@nav.install"
+            >Install</a
+          >
+        </li>
+        <li><a class="menu__link" (click)="closeMenu()" href="#faq" i18n="@@nav.faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <app-language-switcher />
+      <app-theme-toggle />
+      <button
+        #menuButton
+        type="button"
+        class="btn btn-ghost btn-sm btn-icon header__menu-button"
+        aria-controls="main-menu"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Menu"
+        i18n-aria-label="@@nav.menuButton"
+        (click)="toggleMenu()"
+      >
+        <i
+          class="bi"
+          [class.bi-list]="!menuOpen()"
+          [class.bi-x-lg]="menuOpen()"
+          aria-hidden="true"
+        ></i>
+      </button>
+    </div>
+  </div>
+</header>

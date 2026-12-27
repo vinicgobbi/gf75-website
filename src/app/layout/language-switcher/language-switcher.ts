@@ -17,9 +17,13 @@ const LANGUAGES = [
   selector: 'app-language-switcher',
   template: `
     @for (language of others(); track language.code) {
-      <a [href]="language.href" [attr.lang]="language.code" [attr.hreflang]="language.code">{{
-        language.label
-      }}</a>
+      <a
+        class="btn btn-ghost btn-sm"
+        [href]="language.href"
+        [attr.lang]="language.code"
+        [attr.hreflang]="language.code"
+        >{{ language.label }}</a
+      >
     }
   `,
 })

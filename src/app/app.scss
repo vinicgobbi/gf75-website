@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+
+  /* Recebe o foco só pelo link de pular; o contorno em volta da página inteira não ajuda. */
+  &:focus {
+    outline: none;
+  }
+}
