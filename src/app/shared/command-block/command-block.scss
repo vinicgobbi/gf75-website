@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 0.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+code {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-block: 0.4rem;
+  font: 0.88rem/1.6 var(--font-mono);
+
+  /* Quebra a linha em vez de rolar; o recuo mostra onde cada comando começa. */
+  overflow-wrap: anywhere;
+
+  span {
+    display: block;
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+}
+
+.status {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  code {
+    flex-basis: 100%;
+  }
+
+  .btn {
+    margin-left: auto;
+  }
+}

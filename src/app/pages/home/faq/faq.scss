@@ -1,0 +1,27 @@
+.questions {
+  max-width: var(--reading);
+  margin-top: 2rem;
+}
+
+details {
+  border-bottom: 1px solid var(--border);
+
+  p {
+    padding-bottom: 1.25rem;
+    color: var(--text-muted);
+  }
+}
+
+summary {
+  padding-block: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent-text);
+  }
+}
+
+.help {
+  margin-top: 1.5rem;
+}

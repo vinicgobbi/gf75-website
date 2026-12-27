@@ -1,0 +1,46 @@
+.distros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.card {
+  --card-padding: 1.5rem;
+
+  min-width: 0;
+}
+
+.versions {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+ol {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.25rem 0;
+  padding-left: 1.25rem;
+}
+
+li {
+  min-width: 0;
+}
+
+app-command-block {
+  margin-top: 0.5rem;
+}
+
+.udev {
+  max-width: var(--reading);
+  margin-top: 3rem;
+
+  p {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+  }
+
+  app-command-block {
+    margin-block: 1rem;
+  }
+}
