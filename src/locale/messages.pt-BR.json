@@ -31,6 +31,19 @@
     "download.flathub": "Baixar no Flathub",
     "download.deb": "Baixar .deb",
     "download.rpm": "Baixar .rpm",
-    "download.requirements": " Versão {$INTERPOLATION}, para computadores x86_64 com Ubuntu 24.04, Debian 13 ou mais recentes, ou Fedora 44 e 45 "
+    "download.requirements": " Versão {$INTERPOLATION}, para computadores x86_64 com Ubuntu 24.04, Debian 13 ou mais recentes, ou Fedora 44 e 45 ",
+    "features.preview.title": "Prévia antes de aplicar",
+    "features.preview.text": " Veja cada ajuste primeiro no desenho do teclado. Nada é enviado até você clicar em Aplicar, e funciona até com o teclado desconectado. ",
+    "features.colors.title": "Cores prontas ou livres",
+    "features.colors.text": " Use uma das cores predefinidas, escolha qualquer outra ou, nos efeitos animados, o modo multicolorido do teclado. ",
+    "features.effects.title": "14 efeitos animados",
+    "features.effects.text": " Use os efeitos do próprio teclado, com brilho e velocidade, ou mantenha uma cor fixa. ",
+    "features.systemColor.title": "A cor do seu sistema",
+    "features.systemColor.text": " O teclado acompanha a cor de destaque escolhida nas configurações, nos ambientes que a informam. ",
+    "features.audio.title": "Reação ao áudio",
+    "features.audio.text": " Seis efeitos acendem as teclas com o som do computador, sempre ou só com mídia tocando. ",
+    "features.background.title": "Pronto ao iniciar a sessão",
+    "features.background.text": " Se você quiser, o app inicia com a sessão e mantém a cor sincronizada com a janela fechada. ",
+    "screenshots.subtitle": " A janela segue o tema claro ou escuro do sistema. "
   }
 }
