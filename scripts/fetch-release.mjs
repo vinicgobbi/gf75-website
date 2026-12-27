@@ -11,7 +11,7 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { argv, env } from 'node:process';
 import sharp from 'sharp';
-import { download } from './lib/download.mjs';
+import { download, downloadFromRepo } from './lib/download.mjs';
 import {
   REPO,
   altFor,
@@ -55,8 +55,7 @@ async function main() {
   const release = parseRelease(
     JSON.parse(await download(`https://api.github.com/repos/${REPO}/releases/latest`, auth)),
   );
-  const atTag = (path) =>
-    download(`https://raw.githubusercontent.com/${REPO}/v${release.version}/${path}`);
+  const atTag = (path) => downloadFromRepo(REPO, `v${release.version}`, path, auth);
 
   const [metainfo, po, alts] = await Promise.all([
     atTag('data/br.dev.vinicgobbi.gf75.metainfo.xml').then((file) => parseMetainfo(`${file}`)),
