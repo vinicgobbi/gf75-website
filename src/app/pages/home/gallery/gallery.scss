@@ -25,14 +25,14 @@ figcaption {
   text-align: center;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
   .gallery {
     --columns: 2;
   }
 }
 
 /* No celular, os prints rolam para o lado, com parte do próximo à vista. */
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .gallery {
     flex-wrap: nowrap;
     justify-content: flex-start;
