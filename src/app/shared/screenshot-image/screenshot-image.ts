@@ -33,6 +33,9 @@ const srcset = (files: ImageFile[]) =>
 
       /* Os cantos do print não são transparentes: 15px em 480x700, na mesma proporção. */
       border-radius: 3.1% / 2.1%;
+
+      /* Separa o print do fundo quando os dois são claros, sem mudar o tamanho. */
+      outline: 1px solid var(--border);
     }
   `,
 })
