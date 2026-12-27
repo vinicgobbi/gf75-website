@@ -1,59 +1,42 @@
-# Gf75Website
+# gf75-website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Site do [GF75](https://github.com/vinicgobbi/gf75), aplicativo para Linux que controla a iluminação RGB do teclado Epomaker x Aula F75. Feito em Angular, com a identidade visual da [`@vinicgobbi/ui`](https://github.com/vinicgobbi/vinicgobbi-ui).
 
-## Development server
+O GF75 é um projeto independente, sem vínculo com a Epomaker ou a Aula.
 
-To start a local development server, run:
+## Instalar
 
-```bash
-ng serve
+É preciso ter o Node.js 24 ou mais recente e o pnpm.
+
+A `@vinicgobbi/ui` vem do GitHub Packages, que exige autenticação até para pacotes públicos. O [`.npmrc`](.npmrc) do projeto só indica o registro; o token fica na configuração do seu usuário e nunca no repositório.
+
+Uma vez só, adicione esta linha ao `~/.npmrc`, exatamente assim, com a variável no lugar do token:
+
+```ini
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+O token precisa do escopo `read:packages`. Com o GitHub CLI:
 
 ```bash
-ng generate component component-name
+gh auth refresh -s read:packages
+export NODE_AUTH_TOKEN=$(gh auth token)
+pnpm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Desenvolvimento
 
 ```bash
-ng generate --help
+pnpm start            # http://localhost:4200
+pnpm test             # testes (Vitest)
+pnpm lint             # ESLint (angular-eslint)
+pnpm format           # formata com o Prettier
+pnpm format:check     # só confere a formatação
+pnpm build            # compila em dist/
 ```
 
-## Building
+O trabalho é organizado em [issues](https://github.com/vinicgobbi/gf75-website/issues). Cada uma tem uma branch própria, integrada à `development` e depois à `main`. Os commits seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), e o `cz commit`, do [Commitizen](https://commitizen-tools.github.io/commitizen/), ajuda a escrevê-los.
 
-To build the project run:
+## Licença
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[MIT](LICENSE).
