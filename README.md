@@ -76,6 +76,16 @@ google-chrome --headless --hide-scrollbars --window-size=1200,630 --virtual-time
   --screenshot=public/share-pt-br.png "file://$PWD/scripts/share-image.html#pt-BR"
 ```
 
+## Publicação
+
+O [`deploy.yml`](.github/workflows/deploy.yml) valida, compila e envia o site à VPS, com o [`deploy-tools`](https://github.com/vinicgobbi/deploy-tools). Ele roda:
+
+- a cada push na `main`;
+- por disparo manual, em **Actions › Deploy › Run workflow**;
+- uma vez por dia, mas só publica se a versão em `/version.json` for diferente da última release do GF75.
+
+Se a validação ou o build falhar, nada é enviado. Os segredos `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY` e `DEPLOY_HOST_KEY` ficam nas configurações do repositório. Depois de mudar o workflow, confira-o com `deploy-dev check`.
+
 O trabalho é organizado em [issues](https://github.com/vinicgobbi/gf75-website/issues). Cada uma tem uma branch própria, integrada à `development` e depois à `main`. Os commits seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), e o `cz commit`, do [Commitizen](https://commitizen-tools.github.io/commitizen/), ajuda a escrevê-los.
 
 ## Licença
