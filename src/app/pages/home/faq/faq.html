@@ -1,0 +1,49 @@
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container faq">
+    <h2 id="faq-title" class="section-title" i18n="@@faq.title">Frequently asked questions</h2>
+    <div class="questions">
+      <details>
+        <summary i18n="@@faq.usb.question">Why does it only work over the USB cable?</summary>
+        <p i18n="@@faq.usb.answer">
+          The 2.4 GHz receiver uses another protocol, and there is a public report of a keyboard
+          that stopped typing after a change made through it. Over Bluetooth, replies are reported
+          to arrive incomplete. Without proof that they are safe, GF75 sends nothing through either.
+        </p>
+      </details>
+      <details>
+        <summary i18n="@@faq.udev.question">Why is a udev rule needed?</summary>
+        <p i18n="@@faq.udev.answer">
+          By default, only root can access the keyboard’s lighting channel. The rule gives that
+          access to the logged-in user, only over the USB cable, so the app never needs to run as
+          root.
+        </p>
+      </details>
+      <details>
+        <summary i18n="@@faq.models.question">Does it work with other keyboards?</summary>
+        <p i18n="@@faq.models.answer">
+          No. Only the Epomaker x Aula F75 is supported. Sending its commands to another model could
+          cause problems, so the app refuses the ones it does not recognize.
+        </p>
+      </details>
+      <details>
+        <summary i18n="@@faq.updates.question">How do I update the app?</summary>
+        <p i18n="@@faq.updates.answer">
+          GF75 looks for new versions once a day and tells you when there is one, but does not
+          download or install anything. Download the new package here and install it like the first
+          time.
+        </p>
+      </details>
+      <details>
+        <summary i18n="@@faq.systemColor.question">Why is “Use System Color” unavailable?</summary>
+        <p i18n="@@faq.systemColor.answer">
+          Your desktop does not provide an accent color, none is set or a system component is
+          missing. The app shows the reason below the option, and everything else keeps working.
+        </p>
+      </details>
+    </div>
+    <p class="help" i18n="@@faq.help">
+      Another problem? <a href="https://github.com/vinicgobbi/gf75/issues">Open an issue</a> with
+      the app’s version, your distribution and the message shown.
+    </p>
+  </div>
+</section>
