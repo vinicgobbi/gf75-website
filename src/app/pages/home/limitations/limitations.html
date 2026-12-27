@@ -1,0 +1,122 @@
+<section id="limitations" class="section section--alt" aria-labelledby="limitations-title">
+  <div class="container">
+    <h2 id="limitations-title" class="section-title" i18n="@@limitations.title">Limitations</h2>
+    <p class="section-subtitle" i18n="@@limitations.subtitle">What to know before installing.</p>
+    <ul class="limits">
+      <li>
+        <h3 i18n="@@limitations.model.title">Only the Epomaker x Aula F75, on Linux</h3>
+        <p i18n="@@limitations.model.text">
+          Other keyboards are refused, even similar ones. The supported model appears as 258a:010c
+          in lsusb.
+        </p>
+      </li>
+      <li>
+        <h3 i18n="@@limitations.revision.title">Tested on a single keyboard</h3>
+        <p i18n="@@limitations.revision.text">
+          It has USB revision 1100. On other revisions, only static color, brightness and on/off are
+          available until someone tests them.
+        </p>
+      </li>
+      <li>
+        <h3 i18n="@@limitations.firmware.title">Firmware is never touched</h3>
+        <p i18n="@@limitations.firmware.text">
+          GF75 does not update or change the keyboard’s firmware, and will not fix problems in it.
+        </p>
+      </li>
+      <li>
+        <h3 i18n="@@limitations.udev.title">Access requires a udev rule</h3>
+        <p i18n="@@limitations.udev.text">
+          The packages install it. The keyboard uses the same channel for lighting and for some of
+          its keys, so with the rule, programs run by your user can read part of what you type.
+        </p>
+      </li>
+      <li>
+        <h3 i18n="@@limitations.effects.title">Some effects cannot be fully changed</h3>
+        <p i18n="@@limitations.effects.text">
+          Four of the 14 effects use their own colors, so only brightness and speed can be adjusted.
+          The preview shows effects as still images.
+        </p>
+      </li>
+      <li>
+        <h3 i18n="@@limitations.microphone.title">The microphone icon may appear</h3>
+        <p i18n="@@limitations.microphone.text">
+          While the audio reaction listens to the computer’s sound, the system may show the
+          microphone as in use. The microphone is not used.
+        </p>
+      </li>
+    </ul>
+
+    <div class="tables">
+      <div>
+        <table>
+          <caption i18n="@@connections.caption">
+            Connections
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" i18n="@@connections.column1">Mode</th>
+              <th scope="col" i18n="@@connections.column2">Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" i18n="@@connections.usb.name">USB cable</th>
+              <td i18n="@@connections.usb.value">Lighting and audio reaction</td>
+            </tr>
+            <tr>
+              <th scope="row" i18n="@@connections.dongle.name">2.4 GHz receiver</th>
+              <td i18n="@@connections.dongle.value">Detected only</td>
+            </tr>
+            <tr>
+              <th scope="row">Bluetooth</th>
+              <td i18n="@@connections.bluetooth.value">Detected only</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note" i18n="@@connections.note">
+          The receiver will only be supported if it proves safe. Without the cable, the preview
+          still works.
+        </p>
+      </div>
+      <div>
+        <table>
+          <caption i18n="@@accent.caption">
+            System color
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" i18n="@@accent.column1">Desktop</th>
+              <th scope="col" i18n="@@accent.column2">Provides the color?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" i18n="@@accent.gnome.name">GNOME 47 or newer</th>
+              <td i18n="@@accent.gnome.value">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">KDE Plasma 6</th>
+              <td i18n="@@accent.kde.value">Yes*</td>
+            </tr>
+            <tr>
+              <th scope="row">COSMIC</th>
+              <td i18n="@@accent.cosmic.value">Yes*</td>
+            </tr>
+            <tr>
+              <th scope="row" i18n="@@accent.cinnamon.name">Cinnamon (Linux Mint 22.2 or newer)</th>
+              <td i18n="@@accent.cinnamon.value">Depends on the theme*</td>
+            </tr>
+            <tr>
+              <th scope="row" i18n="@@accent.others.name">Xfce and Hyprland</th>
+              <td i18n="@@accent.others.value">Usually not*</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note" i18n="@@accent.note">
+          * According to each project’s code, not tested on the real desktop. Where there is no
+          color, only this option is unavailable.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

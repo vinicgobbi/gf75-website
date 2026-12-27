@@ -1,0 +1,25 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <ul class="footer__links">
+      <li>
+        <a href="https://github.com/vinicgobbi/gf75">
+          <i class="bi bi-github" aria-hidden="true"></i>
+          <span i18n="@@footer.github">GF75 on GitHub</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/vinicgobbi/gf75/blob/main/LICENSE" i18n="@@footer.license"
+          >GPL-3.0 license</a
+        >
+      </li>
+      <li>
+        <a [href]="release.url" i18n="@@footer.version">Version {{ release.version }}</a>
+      </li>
+      <li><a href="changelog/" i18n="@@footer.changelog">What’s new</a></li>
+    </ul>
+    <p i18n="@@footer.disclaimer">
+      GF75 is an independent project, not affiliated with Epomaker or Aula. Trademarks belong to
+      their respective owners.
+    </p>
+  </div>
+</footer>

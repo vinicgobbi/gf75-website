@@ -1,0 +1,6 @@
+# Configuração do Commitizen (https://commitizen-tools.github.io/commitizen/).
+#
+# `cz commit` guia a mensagem no padrão Conventional Commits, e `cz check` a confere.
+# O site não tem versão própria: ele mostra a da última release do GF75.
+[tool.commitizen]
+name = "cz_conventional_commits"

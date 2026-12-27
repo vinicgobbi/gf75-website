@@ -1,0 +1,48 @@
+<section id="safety" class="section section--alt" aria-labelledby="safety-title">
+  <div class="container safety">
+    <div>
+      <h2 id="safety-title" class="section-title" i18n="@@safety.title">Safety</h2>
+      <p class="section-subtitle" i18n="@@safety.subtitle">How GF75 protects your keyboard.</p>
+      <ul class="checks">
+        <li>
+          <i class="bi bi-check2-circle" aria-hidden="true"></i>
+          <span i18n="@@safety.commands"
+            >Only sends lighting commands that are documented and validated.</span
+          >
+        </li>
+        <li>
+          <i class="bi bi-check2-circle" aria-hidden="true"></i>
+          <span i18n="@@safety.firmware">Never sends firmware or bootloader commands.</span>
+        </li>
+        <li>
+          <i class="bi bi-check2-circle" aria-hidden="true"></i>
+          <span i18n="@@safety.identity"
+            >Checks the keyboard’s identity and changes nothing if it is not a compatible F75.</span
+          >
+        </li>
+        <li>
+          <i class="bi bi-check2-circle" aria-hidden="true"></i>
+          <span i18n="@@safety.root">Runs without root permissions.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card recovery">
+      <h3 i18n="@@recovery.title">If something goes wrong</h3>
+      <ol>
+        <li i18n="@@recovery.cable">Unplug the cable, wait a few seconds and plug it back in.</li>
+        <li i18n="@@recovery.reset">
+          If that does not help, hold <kbd>Fn</kbd> + <kbd>Esc</kbd> for 3 seconds. The keyboard
+          itself returns to its factory settings, even with the app closed.
+        </li>
+      </ol>
+      <p class="warning">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        <span i18n="@@recovery.warning"
+          >Use step 2 only if you need it: it erases all of the keyboard’s settings, not just the
+          lighting. Macros and remapped keys may be lost.</span
+        >
+      </p>
+    </div>
+  </div>
+</section>

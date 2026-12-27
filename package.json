@@ -3,10 +3,17 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "data": "node scripts/fetch-release.mjs",
+    "start": "pnpm run data --if-missing && ng serve",
+    "start:pt": "pnpm run data --if-missing && ng serve --configuration pt-BR",
+    "build": "pnpm run data && ng build && node scripts/build-sitemap.mjs",
+    "i18n:extract": "ng extract-i18n",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "pnpm run data --if-missing && ng test",
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "ng lint"
   },
   "private": true,
   "packageManager": "pnpm@12.30.1",
@@ -16,17 +23,29 @@
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.2",
+    "@vinicgobbi/ui": "^0.6.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-eslint/builder": "22.8.0",
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@angular/localize": "^22.3.4",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.17.0",
+    "fast-xml-parser": "^5.12.2",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.2",
+    "typescript-eslint": "8.72.2",
     "vitest": "^5.0.0"
-  }
+  },
+  "license": "MIT"
 }

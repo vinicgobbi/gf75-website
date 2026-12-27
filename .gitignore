@@ -29,6 +29,13 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
+# Dados e prints da última release do GF75 (pnpm data)
+/src/generated
+/src/generated.tmp
+
+# Textos-fonte extraídos (pnpm i18n:extract), só para consulta
+/src/locale/messages.json
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/

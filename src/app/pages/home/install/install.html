@@ -1,0 +1,48 @@
+<section id="install" class="section" aria-labelledby="install-title">
+  <div class="container">
+    <h2 id="install-title" class="section-title" i18n="@@install.title">Install</h2>
+    <p class="section-subtitle" i18n="@@install.subtitle">
+      The packages are for x86_64 computers and already include the udev rule.
+    </p>
+    <div class="distros">
+      <div class="card">
+        <h3>Ubuntu, Debian</h3>
+        <p class="versions" i18n="@@install.debian.versions">Ubuntu 24.04, Debian 13 or newer</p>
+        <ol>
+          <li i18n="@@install.debian.download">
+            Download the <a [href]="packages.deb.url">.deb package</a>.
+          </li>
+          <li>
+            <p i18n="@@install.run">Open a terminal in the folder where you saved it and run:</p>
+            <app-command-block [command]="aptCommand" />
+          </li>
+          <li i18n="@@install.reconnect">Unplug the keyboard’s cable and plug it back in.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Fedora</h3>
+        <p class="versions" i18n="@@install.fedora.versions">Fedora 44 and 45</p>
+        <ol>
+          <li i18n="@@install.fedora.download">
+            Download the <a [href]="packages.rpm.url">.rpm package</a>.
+          </li>
+          <li>
+            <p i18n="@@install.run">Open a terminal in the folder where you saved it and run:</p>
+            <app-command-block [command]="dnfCommand" />
+          </li>
+          <li i18n="@@install.reconnect">Unplug the keyboard’s cable and plug it back in.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="udev">
+      <h3 i18n="@@udev.title">Installing only the udev rule</h3>
+      <p i18n="@@udev.text">
+        You only need this if you do not use the packages, for example when you build the app from
+        the source code. The commands download the rule, copy it to the system and reload the rules.
+      </p>
+      <app-command-block [command]="udevCommands" />
+      <p i18n="@@udev.reconnect">Then unplug the keyboard’s cable and plug it back in.</p>
+    </div>
+  </div>
+</section>
