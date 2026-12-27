@@ -63,7 +63,7 @@ O build falha se faltar uma tradução. O `pnpm start` serve um idioma por vez, 
 
 Cada rota informa o título e a descrição em [`app.routes.ts`](src/app/app.routes.ts); o endereço canônico, os idiomas e o Open Graph são montados a partir disso. O `sitemap.xml` é gerado no fim do `pnpm build`, com as páginas pré-renderizadas. Para trocar o domínio, altere [`site.json`](src/app/data/site.json) e [`robots.txt`](public/robots.txt).
 
-O servidor deve entregar `/404/index.html`, que está nos dois idiomas, quando o endereço não existir.
+Quando o endereço não existe, o [`.htaccess`](public/.htaccess) faz o Apache entregar `/404/index.html`, que está nos dois idiomas, com o status 404.
 
 #### Imagem de compartilhamento
 
