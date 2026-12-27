@@ -27,13 +27,27 @@ pnpm install
 ## Desenvolvimento
 
 ```bash
-pnpm start            # http://localhost:4200
+pnpm start            # http://localhost:4200, em inglês
+pnpm start:pt         # o mesmo endereço, em português
 pnpm test             # testes (Vitest)
 pnpm lint             # ESLint (angular-eslint)
 pnpm format           # formata com o Prettier
 pnpm format:check     # só confere a formatação
-pnpm build            # compila em dist/
+pnpm build            # gera os dois idiomas em dist/gf75-website/browser/
+pnpm i18n:extract     # lista os textos a traduzir em src/locale/messages.json
 ```
+
+O site é pré-renderizado: o build gera arquivos estáticos, sem servidor Node.
+
+### Idiomas
+
+O inglês fica em `/` e o português em `/pt-br/`. Os textos são escritos em inglês no código, com um identificador, e traduzidos em [`src/locale/messages.pt-BR.json`](src/locale/messages.pt-BR.json):
+
+```html
+<p i18n="@@home.tagline">Control the lighting of your Aula F75 keyboard on Linux</p>
+```
+
+O build falha se faltar uma tradução. O `pnpm start` serve um idioma por vez, então o seletor de idioma só funciona no site compilado.
 
 O trabalho é organizado em [issues](https://github.com/vinicgobbi/gf75-website/issues). Cada uma tem uma branch própria, integrada à `development` e depois à `main`. Os commits seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), e o `cz commit`, do [Commitizen](https://commitizen-tools.github.io/commitizen/), ajuda a escrevê-los.
 
