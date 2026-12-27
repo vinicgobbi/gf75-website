@@ -1,0 +1,149 @@
+# Publica o site na VPS, com o deploy-tools. Baseado no workflow do "deploy-dev init"; rode
+# "deploy-dev check" para validar contra as convenções.
+#
+# Etapas: check → validate → build → deploy.
+# Os dados do GF75 são buscados no build, então uma release nova do app também pede um deploy:
+# o gf75 dispara este workflow ao publicar, e a verificação diária cobre o caso de o aviso falhar.
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * *' # todo dia, às 6h23 de Brasília
+
+permissions: {}
+
+# Um deploy por vez: um novo espera o anterior terminar.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  APP_NAME: gf75-website
+  SITE_URL: https://gf75.vinicgobbi.dev.br
+
+jobs:
+  # Na verificação diária, só segue se o site estiver atrás da última release. Publicar sem
+  # necessidade gastaria as versões que o servidor guarda para rollback.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      needed: ${{ steps.compare.outputs.needed }}
+
+    steps:
+      - name: Compare site version with latest GF75 release
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          needed=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            latest=$(gh api repos/vinicgobbi/gf75/releases/latest --jq '.tag_name | ltrimstr("v")')
+            live=$(curl -fsS --retry 3 --retry-all-errors --max-time 20 "$SITE_URL/version.json" | jq -er .version)
+            echo "No ar: $live. Última release: $latest."
+            if [ "$live" = "$latest" ]; then needed=false; fi
+          fi
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+
+  validate:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
+    permissions:
+      contents: read
+      packages: read # instalar @vinicgobbi/ui do GitHub Packages
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read # instalar @vinicgobbi/ui do GitHub Packages
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A versão do pnpm vem do "packageManager" do package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # registry-url gera o .npmrc de usuário com o token do GitHub Packages
+      # (@vinicgobbi/ui); o pnpm 12 não lê credenciais do .npmrc do repositório.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@vinicgobbi'
+
+      - name: Install Node dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm install --frozen-lockfile --prefer-offline
+
+      # O token só evita o limite de acessos da API do GitHub ao ler a release do gf75.
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm build
+
+      - name: Package release
+        working-directory: dist/gf75-website/browser
+        run: |
+          set -euo pipefail
+          for file in index.html pt-br/index.html 404/index.html version.json; do
+            test -s "$file" || { echo "::error::Falta $file no build"; exit 1; }
+          done
+          tar -czf "$RUNNER_TEMP/release.tar.gz" .
+
+      # Leva o pacote ao job de deploy, que o apaga depois de publicar (se o deploy falhar, ele
+      # expira em 1 dia).
+      - name: Upload package
+        id: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release
+          path: ${{ runner.temp }}/release.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write # apagar o artefato depois do deploy
+
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release
+          path: ${{ runner.temp }}
+
+      # Gera o release id (timestamp + sufixo), monta a chave num diretório temporário e envia o
+      # tarball ao deploy-ci do servidor.
+      - name: Deploy
+        uses: vinicgobbi/deploy-tools@6a4058b6929b9727dad74d10258c4d209c75e01b # v0.17.0
+        with:
+          app: ${{ env.APP_NAME }}
+          archive: ${{ runner.temp }}/release.tar.gz
+          host: ${{ secrets.DEPLOY_HOST }}
+          user: ${{ secrets.DEPLOY_USER }}
+          ssh-key: ${{ secrets.DEPLOY_SSH_KEY }}
+          host-key: ${{ secrets.DEPLOY_HOST_KEY }}
+
+      - name: Delete package artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ needs.build.outputs.artifact-id }}"

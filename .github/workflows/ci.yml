@@ -1,5 +1,5 @@
 # Valida cada push na development e cada pull request: formatação, lint, testes e build.
-# Não publica nada.
+# Não publica nada. O deploy.yml também a usa, para validar antes de publicar.
 name: CI
 
 on:
@@ -7,6 +7,7 @@ on:
     branches:
       - development
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
