@@ -2,7 +2,6 @@
   "locale": "pt-BR",
   "translations": {
     "home.pageTitle": "GF75: controle da iluminação do Aula F75 no Linux",
-    "home.tagline": " Controle a iluminação do seu teclado Aula F75 no Linux ",
     "skipLink": "Pular para o conteúdo",
     "nav.label": "Principal",
     "nav.features": "Recursos",
@@ -21,6 +20,17 @@
     "install.title": "Instalação",
     "safety.title": "Segurança",
     "faq.title": "Perguntas frequentes",
-    "footer.version": "Versão {$INTERPOLATION}"
+    "footer.version": "Versão {$INTERPOLATION}",
+    "hero.title": "A luz do seu Aula F75, controlada pelo Linux",
+    "hero.summary": " Escolha cores e efeitos, veja tudo na prévia antes de aplicar e deixe o teclado acompanhar a cor de destaque do sistema ou a música que você ouve. ",
+    "hero.github": "Ver o código no GitHub",
+    "hero.linuxOnly": "Só no Linux",
+    "hero.modelOnly": "Só para o Epomaker x Aula F75",
+    "hero.usbOnly": "Só pelo cabo USB",
+    "hero.limitations": "Ver todas as limitações",
+    "download.flathub": "Baixar no Flathub",
+    "download.deb": "Baixar .deb",
+    "download.rpm": "Baixar .rpm",
+    "download.requirements": " Versão {$INTERPOLATION}, para computadores x86_64 com Ubuntu 24.04, Debian 13 ou mais recentes, ou Fedora 44 e 45 "
   }
 }
