@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APP_NAME: gf75-website
+  APP_NAME: gf75
   SITE_URL: https://gf75.vinicgobbi.dev.br
 
 jobs:
