@@ -26,6 +26,20 @@ describe('App', () => {
     expect(document.activeElement).toBe(page.querySelector('main'));
   });
 
+  it('rola até a seção do endereço ao abrir a página', async () => {
+    const section = document.createElement('section');
+    section.id = 'install';
+    section.scrollIntoView = vi.fn();
+    document.body.appendChild(section);
+    location.hash = '#install';
+
+    await TestBed.createComponent(App).whenStable();
+
+    await vi.waitFor(() => expect(section.scrollIntoView).toHaveBeenCalledOnce());
+    location.hash = '';
+    section.remove();
+  });
+
   it('mostra o nome do app na página inicial', async () => {
     const harness = await RouterTestingHarness.create('/');
 

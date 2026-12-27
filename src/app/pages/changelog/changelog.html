@@ -1,0 +1,36 @@
+<div class="section">
+  <div class="container">
+    <h1 class="section-title" i18n="@@changelog.title">What’s new in GF75</h1>
+    <p class="section-subtitle" i18n="@@changelog.subtitle">
+      The highlights of each version. The full list of changes is on GitHub.
+    </p>
+
+    <ol class="versions">
+      @for (entry of entries; track entry.version) {
+        <li class="version">
+          <div>
+            <h2>
+              {{ entry.version }}
+              @if ($first) {
+                <span class="badge badge--accent" i18n="@@changelog.latest">Latest</span>
+              }
+            </h2>
+            <time [attr.datetime]="entry.date">{{ entry.date | date: 'longDate' }}</time>
+          </div>
+          <div>
+            @if (entry.highlights.length) {
+              <ul class="highlights">
+                @for (highlight of entry.highlights; track highlight.en) {
+                  <li>{{ highlight[language] }}</li>
+                }
+              </ul>
+            }
+            <a [href]="entry.url" i18n="@@changelog.release"
+              >Version {{ entry.version }} on GitHub</a
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</div>
