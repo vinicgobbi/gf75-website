@@ -1,17 +1,22 @@
 import { DOCUMENT } from '@angular/common';
 import { ApplicationRef, Component, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Vlibras } from '@vinicgobbi/ui/a11y';
+import { LANGUAGE } from './data/language';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
 
 @Component({
-  imports: [Footer, Header, RouterOutlet],
+  imports: [Footer, Header, RouterOutlet, Vlibras],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
   private readonly document = inject(DOCUMENT);
+
+  /** O VLibras traduz do português; na versão em inglês não teria uso. */
+  protected readonly hasVlibras = inject(LANGUAGE) === 'pt-BR';
 
   constructor() {
     const app = inject(ApplicationRef);

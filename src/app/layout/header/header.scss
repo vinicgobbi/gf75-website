@@ -54,7 +54,7 @@
   font-size: 1.25rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 50em) {
   .header__menu-button {
     display: inline-flex;
   }
@@ -84,7 +84,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
   .header__inner {
     gap: 0.5rem;
   }
