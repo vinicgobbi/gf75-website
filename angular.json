@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "pnpm"
+    "packageManager": "pnpm",
+    "analytics": "3d6e7646-3375-46c9-97f7-895c3caaea81"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -38,7 +39,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["favicon.ico"]
+              },
+              {
+                "glob": "*",
+                "input": "node_modules/@vinicgobbi/ui/assets/brand",
+                "output": "."
               }
             ],
             "styles": ["src/styles.scss"],

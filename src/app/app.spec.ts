@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { hasThemeInitScript } from '@vinicgobbi/ui/theme';
+import indexHtml from '../index.html' with { loader: 'text' };
 import { App } from './app';
 import { routes } from './app.routes';
 
@@ -9,13 +11,19 @@ describe('App', () => {
     TestBed.configureTestingModule({ imports: [App], providers: [provideRouter(routes)] });
   });
 
-  it('tem o seletor de idioma e a área de conteúdo', async () => {
+  it('o index.html traz o script anti-flash do tema', () => {
+    expect(hasThemeInitScript(indexHtml)).toBe(true);
+  });
+
+  it('o link de pular leva o foco ao conteúdo', async () => {
     const fixture = TestBed.createComponent(App);
+    document.body.appendChild(fixture.nativeElement);
     await fixture.whenStable();
 
     const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('header app-language-switcher')).not.toBeNull();
-    expect(page.querySelector('main router-outlet')).not.toBeNull();
+    page.querySelector<HTMLAnchorElement>('.skip-link')!.click();
+
+    expect(document.activeElement).toBe(page.querySelector('main'));
   });
 
   it('mostra o nome do app na página inicial', async () => {

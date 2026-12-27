@@ -1,7 +1,8 @@
-<header class="container">
-  <app-language-switcher />
-</header>
-
-<main class="container">
+<a class="skip-link" href="#content" (click)="skipTo($event, content)" i18n="@@skipLink"
+  >Skip to content</a
+>
+<app-header />
+<main #content id="content" tabindex="-1">
   <router-outlet />
 </main>
+<app-footer />

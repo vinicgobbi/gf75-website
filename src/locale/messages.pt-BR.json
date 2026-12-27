@@ -2,6 +2,24 @@
   "locale": "pt-BR",
   "translations": {
     "home.pageTitle": "GF75: controle da iluminação do Aula F75 no Linux",
-    "home.tagline": "Controle a iluminação do seu teclado Aula F75 no Linux"
+    "home.tagline": " Controle a iluminação do seu teclado Aula F75 no Linux ",
+    "skipLink": "Pular para o conteúdo",
+    "nav.label": "Principal",
+    "nav.features": "Recursos",
+    "nav.limitations": "Limitações",
+    "nav.install": "Instalação",
+    "nav.faq": "Perguntas",
+    "nav.menuButton": "Menu",
+    "theme.toLight": "Ativar tema claro",
+    "theme.toDark": "Ativar tema escuro",
+    "footer.github": "GF75 no GitHub",
+    "footer.license": "Licença GPL-3.0",
+    "footer.disclaimer": " O GF75 é um projeto independente, sem vínculo com a Epomaker ou a Aula. As marcas pertencem aos respectivos donos. ",
+    "features.title": "Recursos",
+    "screenshots.title": "Imagens do app",
+    "limitations.title": "Limitações",
+    "install.title": "Instalação",
+    "safety.title": "Segurança",
+    "faq.title": "Perguntas frequentes"
   }
 }
