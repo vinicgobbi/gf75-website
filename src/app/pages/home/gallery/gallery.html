@@ -4,7 +4,12 @@
     <p class="section-subtitle" i18n="@@screenshots.subtitle">
       The window follows your system’s light or dark style.
     </p>
-    <ul class="gallery">
+    <ul
+      #list
+      class="gallery"
+      aria-labelledby="screenshots-title"
+      [attr.tabindex]="scrollable() ? 0 : null"
+    >
       @for (screenshot of screenshots; track screenshot.caption.en) {
         <li>
           <figure>
