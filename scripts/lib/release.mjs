@@ -2,7 +2,9 @@
 import { XMLParser } from 'fast-xml-parser';
 
 export const REPO = 'vinicgobbi/gf75';
-const RAW_MAIN = `https://raw.githubusercontent.com/${REPO}/main/`;
+const RAW = `https://raw.githubusercontent.com/${REPO}/`;
+/** A main, usada até a 0.8.1, ou a tag de uma versão, e o caminho a partir da raiz. */
+const REF_AND_PATH = /^(?:main|v\d+\.\d+\.\d+(?:-[\dA-Za-z.-]+)?)\/(.+)$/;
 const RELEASES = `https://github.com/${REPO}/releases/`;
 
 /** Versão, data e pacotes da resposta de "releases/latest". */
@@ -56,10 +58,11 @@ export function parseMetainfo(xml) {
     const pathFor = (lang) => {
       const found = (image ?? []).find((item) => (item['@xml:lang'] ?? 'en') === lang);
       const url = textOf(found);
-      if (!url?.startsWith(RAW_MAIN)) {
+      const path = url?.startsWith(RAW) && REF_AND_PATH.exec(url.slice(RAW.length))?.[1];
+      if (!path) {
         throw new Error(`Print sem imagem em "${lang}" no repositório do GF75: ${textOf(caption)}`);
       }
-      return url.slice(RAW_MAIN.length);
+      return path;
     };
     return { caption: textOf(caption), paths: { en: pathFor('en'), 'pt-BR': pathFor('pt') } };
   });
