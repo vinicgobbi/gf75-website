@@ -90,6 +90,30 @@ describe('parseMetainfo', () => {
     assert.equal(parseMetainfo(metainfo(screenshot + screenshot)).screenshots.length, 2);
   });
 
+  it('lê os prints da main e da tag de uma versão', () => {
+    const { paths } = parseMetainfo(metainfo(screenshot)).screenshots[0];
+
+    for (const tag of ['v0.8.1', 'v1.0.0-beta.1']) {
+      const atTag = screenshot.replaceAll('/main/', `/${tag}/`);
+      assert.deepEqual(parseMetainfo(metainfo(atTag)).screenshots[0].paths, paths);
+    }
+  });
+
+  it('recusa prints de outros repositórios e de outras referências', () => {
+    const others = [
+      ['vinicgobbi/gf75/', 'example/gf75/'],
+      ['raw.githubusercontent.com', 'example.com'],
+      ...['development', 'main-2', 'v1.2', 'v1.2.3beta', 'refs/heads/main'].map((ref) => [
+        '/main/',
+        `/${ref}/`,
+      ]),
+    ];
+    for (const [from, to] of others) {
+      const other = screenshot.replaceAll(from, to);
+      assert.throws(() => parseMetainfo(metainfo(other)), /no repositório do GF75/, to);
+    }
+  });
+
   it('lê as versões, com e sem destaques', () => {
     const { releases } = parseMetainfo(metainfo(screenshot));
 
